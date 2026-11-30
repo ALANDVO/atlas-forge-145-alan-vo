@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "project-skeleton",
+  "current_feature": "llm-adapters",
   "features": [
     {
       "id": "project-skeleton",
@@ -64,15 +64,21 @@
     {
       "id": "llm-adapters",
       "title": "LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Each adapter implements common interface",
         "Configurable via env vars",
         "Errors are redacted",
         "CI mocks external calls"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/llm/openai.py",
+        "backend/app/llm/registry.py",
+        "backend/app/llm/__init__.py"
+      ],
+      "tests": [
+        "backend/app/tests/test_llm_adapter.py"
+      ]
     }
   ]
 }

@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-project-skeleton
+llm-adapters
 
 ## Roadmap
 
@@ -49,13 +49,17 @@ Tests: `backend/app/tests/test_main.py`
 
 ### llm-adapters — LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Each adapter implements common interface
 - Configurable via env vars
 - Errors are redacted
 - CI mocks external calls
+
+Implementation: `backend/app/llm/openai.py`, `backend/app/llm/registry.py`, `backend/app/llm/__init__.py`
+
+Tests: `backend/app/tests/test_llm_adapter.py`
 
 ---
 

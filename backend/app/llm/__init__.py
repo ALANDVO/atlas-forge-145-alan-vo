@@ -5,7 +5,7 @@ through configuration without touching call sites.
 """
 
 from app.llm.base import BaseLLMAdapter, LLMMessage, LLMRequest, LLMResponse
-from app.llm.openai_compatible import OpenAICompatibleAdapter
+from app.llm.openai import OpenAILLMAdapter
 from app.llm.registry import ADAPTERS, get_adapter
 
 __all__ = [
@@ -14,6 +14,6 @@ __all__ = [
     "LLMMessage",
     "LLMRequest",
     "LLMResponse",
-    "OpenAICompatibleAdapter",
+    "OpenAILLMAdapter",
     "get_adapter",
 ]

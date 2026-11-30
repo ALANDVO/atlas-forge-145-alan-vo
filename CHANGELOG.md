@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.7.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.6.1 — LLM provider adapters
+
+### Added
+- LLM provider adapters framework with common `BaseLLMAdapter` interface
+- OpenAI-compatible adapter (`backend/app/llm/openai.py`) supporting any OpenAI-compatible API endpoint
+- Adapter registry (`backend/app/llm/registry.py`) for provider discovery and instantiation
+- Credential redaction in error messages via `app.llm.base.redact()`
+- Tests for adapter describe, payload building, and error redaction (`backend/app/tests/test_llm_adapter.py`)
+
+### Changed
+- Updated `backend/app/llm/__init__.py` to export new adapter and registry
+- Updated `feature-plan.json` and `PLAN.md` to reflect `llm-adapters` in progress
+
 ## 1.6.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -42,7 +59,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2024-10-24
+### [1.0.0] - 2024-10-24
 
 ### Added
 - Project skeleton with FastAPI backend and React/Vite frontend
