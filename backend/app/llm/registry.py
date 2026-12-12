@@ -6,9 +6,17 @@ from typing import Any, Dict
 
 from app.llm.base import BaseLLMAdapter, LLMRequest, LLMResponse
 from app.llm.openai import OpenAILLMAdapter
+from app.llm.anthropic import AnthropicLLMAdapter
+from app.llm.gemini import GeminiLLMAdapter
+from app.llm.ollama import OllamaLLMAdapter
 
 #: Registered adapter classes, keyed by provider name
-ADAPTERS: Dict[str, type[BaseLLMAdapter]] = {}
+ADAPTERS: Dict[str, type[BaseLLMAdapter]] = {
+    "openai-compatible": OpenAILLMAdapter,
+    "anthropic": AnthropicLLMAdapter,
+    "gemini": GeminiLLMAdapter,
+    "ollama": OllamaLLMAdapter,
+}
 
 #: Default adapter to use when none is specified
 DEFAULT_ADAPTER: str = "openai-compatible"
@@ -48,7 +56,3 @@ def get_adapter(
     if api_key is not None:
         kwargs["api_key"] = api_key
     return adapter_class(**kwargs)
-
-
-# Auto-register the OpenAI-compatible adapter
-register_adapter(DEFAULT_ADAPTER, OpenAILLMAdapter)
