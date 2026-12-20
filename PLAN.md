@@ -49,7 +49,7 @@ Tests: `backend/app/tests/test_main.py`
 
 ### llm-adapters — LLM provider adapters (OpenAI-compatible, Anthropic, Gemini, Ollama)
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Each adapter implements common interface
