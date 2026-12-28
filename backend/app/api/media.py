@@ -28,6 +28,8 @@ def parse_range_header(range_header: str, file_size: int) -> tuple[int, int] | N
         # Suffix range: -N means last N bytes
         try:
             suffix = int(range_spec[1:])
+            if suffix <= 0:
+                return None
             start = max(0, file_size - suffix)
             end = file_size - 1
             return (start, end)
