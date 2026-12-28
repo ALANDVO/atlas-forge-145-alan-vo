@@ -39,6 +39,9 @@ def test_media_range_parsing():
     # Test suffix range
     assert parse_range_header("bytes=-500", 1000) == (500, 999)
     
+    # Test edge case: -0 should be invalid
+    assert parse_range_header("bytes=-0", 1000) is None
+    
     # Test invalid ranges
     assert parse_range_header("bytes=2000-", 1000) is None  # start beyond file
     assert parse_range_header("bytes=500-400", 1000) is None  # start > end

@@ -1,6 +1,19 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.9.0 — work-in-progress checkpoint
+
+### Fixed
+- Fixed `bytes=-0` suffix range returning invalid range (start > end) in
+  `backend/app/api/media.py:parse_range_header`. Now returns `None` for
+  non-positive suffix values.
+- Added test coverage for the `-0` edge case in
+  `backend/app/tests/test_main.py:test_media_range_parching`.
+
+Partial code published for continued development. Known issues: STATUS.md.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
